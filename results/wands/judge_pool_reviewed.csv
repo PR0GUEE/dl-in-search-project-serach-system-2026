@@ -1,0 +1,470 @@
+query_id,document_id,grade,assessor
+131,wands/1275,2,Wayfair WANDS
+131,wands/13231,2,Wayfair WANDS
+131,wands/14365,2,Wayfair WANDS
+131,wands/17037,2,Wayfair WANDS
+131,wands/17257,2,Wayfair WANDS
+131,wands/18862,2,Wayfair WANDS
+131,wands/18866,2,Wayfair WANDS
+131,wands/21387,2,Wayfair WANDS
+131,wands/22763,2,Wayfair WANDS
+131,wands/22764,2,Wayfair WANDS
+131,wands/23081,2,Wayfair WANDS
+131,wands/2633,1,Codex (blind AI review)
+131,wands/29134,0,Wayfair WANDS
+131,wands/29272,0,Wayfair WANDS
+131,wands/29447,2,Wayfair WANDS
+131,wands/30262,2,Wayfair WANDS
+131,wands/32403,2,Wayfair WANDS
+131,wands/38434,2,Wayfair WANDS
+131,wands/38500,2,Wayfair WANDS
+131,wands/6618,2,Wayfair WANDS
+131,wands/6619,0,Wayfair WANDS
+131,wands/6628,1,Wayfair WANDS
+131,wands/6641,2,Wayfair WANDS
+131,wands/8434,0,Wayfair WANDS
+131,wands/8445,2,Wayfair WANDS
+131,wands/8593,2,Wayfair WANDS
+131,wands/9617,2,Wayfair WANDS
+143,wands/1390,1,Wayfair WANDS
+143,wands/14271,1,Wayfair WANDS
+143,wands/1473,1,Wayfair WANDS
+143,wands/14898,1,Wayfair WANDS
+143,wands/15079,1,Wayfair WANDS
+143,wands/1543,1,Wayfair WANDS
+143,wands/17250,1,Wayfair WANDS
+143,wands/17252,0,Wayfair WANDS
+143,wands/18249,1,Wayfair WANDS
+143,wands/20790,1,Wayfair WANDS
+143,wands/24935,0,Wayfair WANDS
+143,wands/25553,1,Wayfair WANDS
+143,wands/25801,1,Wayfair WANDS
+143,wands/25898,1,Wayfair WANDS
+143,wands/28708,1,Wayfair WANDS
+143,wands/29084,1,Wayfair WANDS
+143,wands/30613,1,Wayfair WANDS
+143,wands/32412,0,Codex (blind AI review)
+143,wands/33634,0,Wayfair WANDS
+143,wands/34863,1,Wayfair WANDS
+143,wands/37294,1,Wayfair WANDS
+143,wands/5261,0,Wayfair WANDS
+143,wands/7441,1,Wayfair WANDS
+143,wands/7442,1,Wayfair WANDS
+143,wands/9177,0,Wayfair WANDS
+148,wands/12566,0,Codex (blind AI review)
+148,wands/12583,0,Codex (blind AI review)
+148,wands/13894,0,Codex (blind AI review)
+148,wands/14524,0,Codex (blind AI review)
+148,wands/23897,0,Codex (blind AI review)
+148,wands/24154,2,Wayfair WANDS
+148,wands/24613,0,Codex (blind AI review)
+148,wands/27219,2,Wayfair WANDS
+148,wands/29520,2,Wayfair WANDS
+148,wands/3117,2,Wayfair WANDS
+148,wands/33191,0,Codex (blind AI review)
+148,wands/34264,2,Wayfair WANDS
+148,wands/34274,2,Wayfair WANDS
+148,wands/34305,2,Wayfair WANDS
+148,wands/34306,0,Codex (blind AI review)
+148,wands/34679,2,Wayfair WANDS
+148,wands/34949,2,Wayfair WANDS
+148,wands/36625,2,Wayfair WANDS
+148,wands/36649,2,Wayfair WANDS
+148,wands/39934,2,Wayfair WANDS
+148,wands/39935,2,Wayfair WANDS
+149,wands/12152,2,Wayfair WANDS
+149,wands/14595,2,Wayfair WANDS
+149,wands/14605,2,Wayfair WANDS
+149,wands/16678,2,Wayfair WANDS
+149,wands/16718,2,Wayfair WANDS
+149,wands/16719,2,Wayfair WANDS
+149,wands/16729,2,Wayfair WANDS
+149,wands/17294,2,Wayfair WANDS
+149,wands/21374,0,Codex (blind AI review)
+149,wands/22483,2,Wayfair WANDS
+149,wands/22506,2,Wayfair WANDS
+149,wands/26445,2,Wayfair WANDS
+149,wands/26450,2,Wayfair WANDS
+149,wands/27029,2,Wayfair WANDS
+149,wands/28810,2,Wayfair WANDS
+149,wands/29520,0,Codex (blind AI review)
+149,wands/29862,0,Codex (blind AI review)
+149,wands/29863,2,Wayfair WANDS
+149,wands/29864,2,Wayfair WANDS
+149,wands/29865,2,Wayfair WANDS
+149,wands/34863,0,Codex (blind AI review)
+149,wands/40862,2,Wayfair WANDS
+149,wands/6267,2,Wayfair WANDS
+149,wands/8343,2,Wayfair WANDS
+149,wands/8403,2,Wayfair WANDS
+155,wands/10018,1,Codex (blind AI review)
+155,wands/14632,1,Wayfair WANDS
+155,wands/1749,1,Wayfair WANDS
+155,wands/1847,1,Wayfair WANDS
+155,wands/18709,1,Wayfair WANDS
+155,wands/18865,1,Wayfair WANDS
+155,wands/20286,0,Wayfair WANDS
+155,wands/20920,0,Wayfair WANDS
+155,wands/22872,0,Wayfair WANDS
+155,wands/25854,1,Wayfair WANDS
+155,wands/27952,0,Wayfair WANDS
+155,wands/30062,0,Wayfair WANDS
+155,wands/30064,0,Wayfair WANDS
+155,wands/33578,0,Wayfair WANDS
+155,wands/3439,0,Wayfair WANDS
+155,wands/34655,1,Wayfair WANDS
+155,wands/35145,2,Wayfair WANDS
+155,wands/35692,2,Wayfair WANDS
+155,wands/36522,1,Wayfair WANDS
+155,wands/39844,1,Wayfair WANDS
+155,wands/40375,1,Wayfair WANDS
+155,wands/40381,2,Wayfair WANDS
+155,wands/9672,1,Wayfair WANDS
+158,wands/13629,2,Wayfair WANDS
+158,wands/13630,2,Wayfair WANDS
+158,wands/16196,2,Wayfair WANDS
+158,wands/20029,2,Wayfair WANDS
+158,wands/20047,2,Wayfair WANDS
+158,wands/20049,2,Wayfair WANDS
+158,wands/21724,2,Wayfair WANDS
+158,wands/27872,2,Wayfair WANDS
+158,wands/27873,2,Wayfair WANDS
+158,wands/27878,2,Wayfair WANDS
+158,wands/27880,2,Wayfair WANDS
+158,wands/28273,2,Wayfair WANDS
+158,wands/29397,2,Wayfair WANDS
+158,wands/32203,2,Wayfair WANDS
+158,wands/342,2,Wayfair WANDS
+158,wands/3733,2,Wayfair WANDS
+158,wands/40957,2,Wayfair WANDS
+158,wands/42555,2,Wayfair WANDS
+172,wands/10464,2,Wayfair WANDS
+172,wands/12246,2,Wayfair WANDS
+172,wands/19475,2,Wayfair WANDS
+172,wands/19476,2,Wayfair WANDS
+172,wands/19479,2,Wayfair WANDS
+172,wands/19482,2,Wayfair WANDS
+172,wands/19484,2,Wayfair WANDS
+172,wands/19486,2,Wayfair WANDS
+172,wands/19488,2,Wayfair WANDS
+172,wands/19489,2,Wayfair WANDS
+172,wands/25672,2,Wayfair WANDS
+172,wands/2767,2,Wayfair WANDS
+172,wands/31249,2,Wayfair WANDS
+172,wands/31639,2,Wayfair WANDS
+172,wands/37424,2,Wayfair WANDS
+172,wands/40932,2,Wayfair WANDS
+172,wands/40934,2,Wayfair WANDS
+172,wands/40953,2,Wayfair WANDS
+172,wands/4702,2,Wayfair WANDS
+172,wands/6527,2,Wayfair WANDS
+225,wands/11371,1,Wayfair WANDS
+225,wands/11372,2,Wayfair WANDS
+225,wands/12512,1,Wayfair WANDS
+225,wands/25508,1,Codex (blind AI review)
+225,wands/26279,2,Wayfair WANDS
+225,wands/29253,1,Wayfair WANDS
+225,wands/34074,1,Wayfair WANDS
+225,wands/3532,0,Codex (blind AI review)
+225,wands/35682,1,Wayfair WANDS
+225,wands/38631,1,Wayfair WANDS
+225,wands/38632,1,Wayfair WANDS
+225,wands/38633,1,Wayfair WANDS
+225,wands/38634,1,Wayfair WANDS
+225,wands/38635,1,Wayfair WANDS
+225,wands/38637,1,Wayfair WANDS
+254,wands/1255,2,Codex (blind AI review)
+254,wands/14271,2,Codex (blind AI review)
+254,wands/14273,2,Codex (blind AI review)
+254,wands/1598,2,Codex (blind AI review)
+254,wands/18592,2,Codex (blind AI review)
+254,wands/21439,2,Codex (blind AI review)
+254,wands/22574,2,Codex (blind AI review)
+254,wands/22575,2,Codex (blind AI review)
+254,wands/22777,2,Wayfair WANDS
+254,wands/23023,2,Codex (blind AI review)
+254,wands/24158,2,Codex (blind AI review)
+254,wands/25898,2,Codex (blind AI review)
+254,wands/25990,2,Codex (blind AI review)
+254,wands/29635,2,Codex (blind AI review)
+254,wands/30382,1,Wayfair WANDS
+254,wands/30741,0,Codex (blind AI review)
+254,wands/33531,2,Codex (blind AI review)
+254,wands/33627,2,Codex (blind AI review)
+254,wands/34299,2,Codex (blind AI review)
+254,wands/34391,2,Codex (blind AI review)
+254,wands/35436,2,Codex (blind AI review)
+254,wands/35740,2,Codex (blind AI review)
+254,wands/36060,2,Codex (blind AI review)
+254,wands/37941,2,Codex (blind AI review)
+254,wands/39666,2,Codex (blind AI review)
+254,wands/41407,1,Wayfair WANDS
+254,wands/727,1,Wayfair WANDS
+254,wands/8096,2,Codex (blind AI review)
+254,wands/8427,2,Wayfair WANDS
+269,wands/10658,0,Codex (blind AI review)
+269,wands/10659,1,Codex (blind AI review)
+269,wands/10985,0,Codex (blind AI review)
+269,wands/11315,1,Wayfair WANDS
+269,wands/12438,1,Wayfair WANDS
+269,wands/14857,1,Wayfair WANDS
+269,wands/15893,0,Codex (blind AI review)
+269,wands/17995,0,Codex (blind AI review)
+269,wands/19791,1,Wayfair WANDS
+269,wands/28691,1,Wayfair WANDS
+269,wands/28970,1,Wayfair WANDS
+269,wands/31069,0,Codex (blind AI review)
+269,wands/32194,1,Wayfair WANDS
+269,wands/32613,1,Codex (blind AI review)
+269,wands/33420,1,Wayfair WANDS
+269,wands/33422,1,Wayfair WANDS
+269,wands/33475,1,Wayfair WANDS
+269,wands/33722,1,Wayfair WANDS
+269,wands/35901,0,Codex (blind AI review)
+269,wands/36421,0,Codex (blind AI review)
+269,wands/41355,0,Codex (blind AI review)
+269,wands/4485,1,Wayfair WANDS
+269,wands/5515,1,Wayfair WANDS
+269,wands/6003,1,Wayfair WANDS
+269,wands/6794,0,Codex (blind AI review)
+269,wands/6796,0,Codex (blind AI review)
+269,wands/6801,0,Codex (blind AI review)
+275,wands/1739,2,Wayfair WANDS
+275,wands/1740,1,Wayfair WANDS
+275,wands/21151,2,Wayfair WANDS
+275,wands/31037,2,Wayfair WANDS
+275,wands/31053,1,Wayfair WANDS
+275,wands/31065,2,Wayfair WANDS
+275,wands/35391,1,Wayfair WANDS
+275,wands/36353,2,Wayfair WANDS
+275,wands/40202,1,Wayfair WANDS
+275,wands/40218,2,Wayfair WANDS
+275,wands/40810,2,Wayfair WANDS
+275,wands/4591,2,Codex (blind AI review)
+275,wands/4992,1,Wayfair WANDS
+275,wands/4995,1,Wayfair WANDS
+275,wands/4996,1,Wayfair WANDS
+275,wands/5548,1,Wayfair WANDS
+275,wands/8088,2,Wayfair WANDS
+275,wands/8422,2,Wayfair WANDS
+323,wands/13425,1,Wayfair WANDS
+323,wands/14045,1,Wayfair WANDS
+323,wands/14051,1,Wayfair WANDS
+323,wands/16924,1,Wayfair WANDS
+323,wands/19016,1,Wayfair WANDS
+323,wands/25886,1,Wayfair WANDS
+323,wands/27779,1,Wayfair WANDS
+323,wands/27780,1,Wayfair WANDS
+323,wands/27781,1,Wayfair WANDS
+323,wands/32005,1,Wayfair WANDS
+323,wands/32183,1,Wayfair WANDS
+323,wands/35830,1,Wayfair WANDS
+323,wands/36165,1,Wayfair WANDS
+323,wands/37613,2,Wayfair WANDS
+323,wands/38608,1,Wayfair WANDS
+323,wands/38833,1,Wayfair WANDS
+323,wands/39510,1,Codex (blind AI review)
+323,wands/39704,1,Wayfair WANDS
+323,wands/42413,1,Wayfair WANDS
+323,wands/4310,1,Wayfair WANDS
+323,wands/4550,1,Wayfair WANDS
+323,wands/5862,1,Wayfair WANDS
+323,wands/5909,1,Wayfair WANDS
+334,wands/12400,0,Wayfair WANDS
+334,wands/16780,0,Wayfair WANDS
+334,wands/21322,0,Wayfair WANDS
+334,wands/21325,0,Wayfair WANDS
+334,wands/22810,2,Wayfair WANDS
+334,wands/2427,0,Wayfair WANDS
+334,wands/24372,0,Wayfair WANDS
+334,wands/26873,1,Codex (blind AI review)
+334,wands/35386,2,Wayfair WANDS
+334,wands/35387,2,Wayfair WANDS
+334,wands/36383,2,Wayfair WANDS
+334,wands/36384,2,Wayfair WANDS
+334,wands/36399,2,Wayfair WANDS
+334,wands/40167,0,Wayfair WANDS
+334,wands/40833,0,Wayfair WANDS
+334,wands/41276,0,Wayfair WANDS
+334,wands/42624,0,Codex (blind AI review)
+334,wands/5577,0,Wayfair WANDS
+334,wands/944,0,Codex (blind AI review)
+369,wands/11223,1,Wayfair WANDS
+369,wands/13429,1,Wayfair WANDS
+369,wands/15466,0,Codex (blind AI review)
+369,wands/17028,1,Wayfair WANDS
+369,wands/17089,1,Wayfair WANDS
+369,wands/22043,1,Wayfair WANDS
+369,wands/2244,1,Wayfair WANDS
+369,wands/27868,1,Wayfair WANDS
+369,wands/29061,1,Wayfair WANDS
+369,wands/29344,1,Wayfair WANDS
+369,wands/29430,1,Wayfair WANDS
+369,wands/30461,1,Wayfair WANDS
+369,wands/31052,1,Wayfair WANDS
+369,wands/34306,1,Wayfair WANDS
+369,wands/346,0,Codex (blind AI review)
+369,wands/35402,1,Wayfair WANDS
+369,wands/36190,1,Wayfair WANDS
+369,wands/36377,1,Wayfair WANDS
+369,wands/37160,1,Wayfair WANDS
+369,wands/37161,1,Wayfair WANDS
+369,wands/37354,1,Wayfair WANDS
+369,wands/39803,1,Wayfair WANDS
+369,wands/41229,1,Wayfair WANDS
+369,wands/41472,1,Wayfair WANDS
+369,wands/41473,1,Wayfair WANDS
+369,wands/41703,1,Wayfair WANDS
+369,wands/41704,1,Wayfair WANDS
+369,wands/42066,1,Wayfair WANDS
+369,wands/42348,1,Wayfair WANDS
+369,wands/42380,1,Wayfair WANDS
+369,wands/4636,1,Wayfair WANDS
+438,wands/13434,2,Wayfair WANDS
+438,wands/13436,2,Wayfair WANDS
+438,wands/17948,2,Wayfair WANDS
+438,wands/17963,2,Codex (blind AI review)
+438,wands/17969,2,Wayfair WANDS
+438,wands/24433,2,Wayfair WANDS
+438,wands/24434,2,Codex (blind AI review)
+438,wands/24439,1,Wayfair WANDS
+438,wands/24440,1,Codex (blind AI review)
+438,wands/27909,2,Wayfair WANDS
+438,wands/27910,2,Wayfair WANDS
+438,wands/27923,2,Wayfair WANDS
+438,wands/27927,2,Wayfair WANDS
+438,wands/27928,2,Wayfair WANDS
+438,wands/27931,2,Wayfair WANDS
+438,wands/27943,2,Wayfair WANDS
+438,wands/27944,2,Wayfair WANDS
+438,wands/2964,2,Wayfair WANDS
+438,wands/2966,2,Wayfair WANDS
+438,wands/36473,2,Wayfair WANDS
+438,wands/39489,2,Wayfair WANDS
+438,wands/41079,2,Wayfair WANDS
+438,wands/420,2,Wayfair WANDS
+438,wands/8272,2,Wayfair WANDS
+438,wands/8275,2,Wayfair WANDS
+438,wands/8278,1,Codex (blind AI review)
+443,wands/10976,1,Codex (blind AI review)
+443,wands/11066,1,Codex (blind AI review)
+443,wands/12503,2,Wayfair WANDS
+443,wands/12513,1,Codex (blind AI review)
+443,wands/14635,2,Codex (blind AI review)
+443,wands/14668,1,Codex (blind AI review)
+443,wands/15434,2,Wayfair WANDS
+443,wands/16476,0,Codex (blind AI review)
+443,wands/17936,1,Codex (blind AI review)
+443,wands/23588,1,Codex (blind AI review)
+443,wands/24031,0,Codex (blind AI review)
+443,wands/24700,1,Codex (blind AI review)
+443,wands/26552,1,Codex (blind AI review)
+443,wands/29679,2,Wayfair WANDS
+443,wands/29711,0,Codex (blind AI review)
+443,wands/29825,0,Codex (blind AI review)
+443,wands/37530,2,Codex (blind AI review)
+443,wands/37531,2,Codex (blind AI review)
+443,wands/38718,2,Wayfair WANDS
+443,wands/38996,1,Codex (blind AI review)
+443,wands/39384,2,Wayfair WANDS
+443,wands/41300,0,Codex (blind AI review)
+443,wands/4389,2,Codex (blind AI review)
+443,wands/5068,2,Wayfair WANDS
+443,wands/5784,2,Wayfair WANDS
+456,wands/10281,2,Codex (blind AI review)
+456,wands/10366,1,Wayfair WANDS
+456,wands/12101,2,Wayfair WANDS
+456,wands/18497,1,Wayfair WANDS
+456,wands/21371,1,Wayfair WANDS
+456,wands/22101,1,Wayfair WANDS
+456,wands/22499,2,Codex (blind AI review)
+456,wands/22504,2,Codex (blind AI review)
+456,wands/22509,1,Wayfair WANDS
+456,wands/24459,1,Wayfair WANDS
+456,wands/26273,2,Wayfair WANDS
+456,wands/27564,1,Wayfair WANDS
+456,wands/30147,1,Wayfair WANDS
+456,wands/30581,2,Codex (blind AI review)
+456,wands/31768,1,Wayfair WANDS
+456,wands/33431,2,Wayfair WANDS
+456,wands/33994,1,Wayfair WANDS
+456,wands/34931,2,Wayfair WANDS
+456,wands/38724,1,Wayfair WANDS
+456,wands/39308,1,Wayfair WANDS
+456,wands/39755,1,Wayfair WANDS
+456,wands/40260,1,Wayfair WANDS
+456,wands/5249,2,Wayfair WANDS
+456,wands/6366,2,Codex (blind AI review)
+456,wands/7575,1,Wayfair WANDS
+456,wands/8292,1,Wayfair WANDS
+458,wands/14492,1,Wayfair WANDS
+458,wands/14493,1,Wayfair WANDS
+458,wands/14494,1,Wayfair WANDS
+458,wands/22089,1,Wayfair WANDS
+458,wands/22090,1,Wayfair WANDS
+458,wands/22342,1,Wayfair WANDS
+458,wands/22343,1,Wayfair WANDS
+458,wands/22603,1,Wayfair WANDS
+458,wands/26834,1,Wayfair WANDS
+458,wands/27040,1,Wayfair WANDS
+458,wands/3268,0,Codex (blind AI review)
+458,wands/32872,0,Wayfair WANDS
+458,wands/35654,0,Codex (blind AI review)
+458,wands/38549,0,Wayfair WANDS
+458,wands/38550,0,Wayfair WANDS
+458,wands/38916,0,Codex (blind AI review)
+458,wands/5535,1,Codex (blind AI review)
+458,wands/5854,0,Codex (blind AI review)
+458,wands/6676,0,Wayfair WANDS
+458,wands/9022,1,Wayfair WANDS
+57,wands/1118,1,Codex (blind AI review)
+57,wands/1211,0,Wayfair WANDS
+57,wands/14225,1,Wayfair WANDS
+57,wands/14657,1,Wayfair WANDS
+57,wands/16625,0,Wayfair WANDS
+57,wands/18440,0,Wayfair WANDS
+57,wands/23967,1,Wayfair WANDS
+57,wands/2568,0,Wayfair WANDS
+57,wands/26910,0,Wayfair WANDS
+57,wands/28023,1,Wayfair WANDS
+57,wands/33659,2,Wayfair WANDS
+57,wands/3515,1,Wayfair WANDS
+57,wands/35827,1,Wayfair WANDS
+57,wands/3612,1,Codex (blind AI review)
+57,wands/36369,1,Wayfair WANDS
+57,wands/37271,1,Wayfair WANDS
+57,wands/37511,1,Wayfair WANDS
+57,wands/37659,0,Codex (blind AI review)
+57,wands/41399,1,Wayfair WANDS
+57,wands/41602,1,Wayfair WANDS
+57,wands/5922,1,Wayfair WANDS
+57,wands/6778,0,Wayfair WANDS
+57,wands/6871,0,Wayfair WANDS
+57,wands/775,1,Wayfair WANDS
+57,wands/8396,1,Wayfair WANDS
+60,wands/10469,0,Wayfair WANDS
+60,wands/10474,0,Wayfair WANDS
+60,wands/10475,0,Codex (blind AI review)
+60,wands/11013,0,Wayfair WANDS
+60,wands/11486,0,Wayfair WANDS
+60,wands/1166,1,Wayfair WANDS
+60,wands/1247,1,Wayfair WANDS
+60,wands/26034,1,Wayfair WANDS
+60,wands/26045,1,Wayfair WANDS
+60,wands/26046,1,Wayfair WANDS
+60,wands/29360,1,Wayfair WANDS
+60,wands/30848,2,Wayfair WANDS
+60,wands/30849,2,Wayfair WANDS
+60,wands/30850,0,Wayfair WANDS
+60,wands/30851,2,Wayfair WANDS
+60,wands/30852,0,Wayfair WANDS
+60,wands/36818,1,Wayfair WANDS
+60,wands/36925,1,Wayfair WANDS
+60,wands/40369,1,Wayfair WANDS
+60,wands/41174,1,Wayfair WANDS
+60,wands/7480,1,Wayfair WANDS
+60,wands/8839,1,Wayfair WANDS
+60,wands/8905,1,Wayfair WANDS
+60,wands/8908,1,Wayfair WANDS
+60,wands/9553,0,Wayfair WANDS
+60,wands/9877,1,Wayfair WANDS

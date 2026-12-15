@@ -1,0 +1,19 @@
+flowchart LR
+    accTitle: Поисковый каскад Wayfair WANDS
+    accDescr: BM25 и векторный поиск по IVF возвращают до ста карточек каждый. RRF объединяет списки, а кросс-энкодер оценивает до двадцати карточек и возвращает первую десятку.
+
+    query["Запрос"]
+    bm25["BM25<br/>Поиск по словам<br/>До 100 карточек"]
+    dense["Bi-encoder + IVF<br/>all-MiniLM-L6-v2<br/>До 100 карточек"]
+    fusion["RRF<br/>Слияние по рангам<br/>До 20 карточек"]
+    rerank["Cross-encoder<br/>ms-marco-MiniLM-L-6-v2<br/>Оценка пар «запрос — товар»"]
+    results["Топ-10<br/>Выдача"]
+
+    query --> bm25 --> fusion
+    query --> dense --> fusion
+    fusion --> rerank --> results
+
+    classDef accent fill:#e6f3ef,stroke:#126a61,stroke-width:2px,color:#105d55
+    classDef plain fill:#ffffff,stroke:#b8c6ce,stroke-width:2px,color:#192731
+    class bm25,dense,results accent
+    class query,fusion,rerank plain

@@ -126,7 +126,7 @@ def inputs(args):
         for size in sizes:
             yield vectors[:size], queries
         return
-    requested = args.sizes or [5000, 10000]
+    requested = args.sizes or ([5000, 20000, None] if args.domain == 'wands' else [5000, 10000])
     largest = None if None in requested else max(requested)
     sample = load_sample(args.cache, largest, args.queries, offline=args.offline, domain=args.domain)
     models = Models(args.device, args.offline)
@@ -143,13 +143,13 @@ def inputs(args):
 
 def main():
     parser = argparse.ArgumentParser(description='Сравнение Exact, IVF, PQ и IVF-PQ')
-    parser.add_argument('--domain', choices=(*DOMAINS, 'all'), default='stats')
+    parser.add_argument('--domain', choices=(*DOMAINS, 'all', 'wands'), default='stats')
     parser.add_argument('--sizes', nargs='+', type=parse_size)
     parser.add_argument('--queries', type=int, default=20)
     parser.add_argument('--vectors', type=Path, help='Матрица нормированных векторов документов в .npy')
     parser.add_argument('--query-vectors', type=Path, help='Матрица нормированных векторов запросов в .npy')
     parser.add_argument('--cache', type=Path, default=CACHE)
-    parser.add_argument('--output', type=Path, default=ROOT / 'results')
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--device', default='cpu')
     parser.add_argument('--offline', action='store_true')
     parser.add_argument('--nlist', type=int)
@@ -170,8 +170,11 @@ def main():
         if vectors.ndim != 2 or queries.ndim != 2 or len(vectors) < K or not len(queries) or vectors.shape[1] != queries.shape[1]:
             parser.error(f'Нужны две непустые матрицы одной ширины и хотя бы {K} документов.')
         runs.append(benchmark(vectors, queries, args))
-    write_report(args.output, runs, args)
-    print(args.output / 'ann_compression.md')
+    output = args.output or ROOT / 'results'
+    if args.output is None and args.domain == 'wands' and args.vectors is None:
+        output /= 'wands'
+    write_report(output, runs, args)
+    print(output / 'ann_compression.md')
 
 
 if __name__ == '__main__':

@@ -1,4 +1,4 @@
-"""Measure end-to-end search quality and latency on two nested CQADupStack samples."""
+"""Measure end-to-end search quality and latency on nested samples."""
 
 import argparse
 import json
@@ -94,14 +94,26 @@ def hardware():
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Сквозной замер поиска на 5 000 и 10 000 документов Stats')
+    parser = argparse.ArgumentParser(description='Сквозной замер поиска на нескольких размерах корпуса')
+    parser.add_argument('--domain', choices=['stats', 'wands'], default=DOMAIN)
     parser.add_argument('--cache', type=Path, default=CACHE)
-    parser.add_argument('--output', type=Path, default=ROOT / 'results' / 'study_scale.json')
+    parser.add_argument('--output', type=Path)
     parser.add_argument('--offline', action='store_true')
     args = parser.parse_args()
 
-    samples = [load_sample(args.cache, size, QUERY_COUNT, offline=args.offline, domain=DOMAIN)
-               for size in SIZES]
+    wands = args.domain == 'wands'
+    if wands:
+        from data import WANDS_CONTENT_REVISION, WANDS_DOCUMENT_COUNT, WANDS_REVISION
+
+        sizes = (5_000, 20_000, WANDS_DOCUMENT_COUNT)
+        revision, qrels_revision, content_revision = WANDS_REVISION, WANDS_REVISION, WANDS_CONTENT_REVISION
+        relevance = 'published Wayfair WANDS relevance labels, mapped to 0–2'
+    else:
+        sizes = SIZES
+        revision, qrels_revision, content_revision = DATA_REVISION, QRELS_REVISION, CONTENT_REVISION
+        relevance = 'published CQADupStack duplicate qrels'
+    samples = [load_sample(args.cache, size, QUERY_COUNT, offline=args.offline, domain=args.domain)
+               for size in sizes]
     largest = samples[-1]
     models = Models(device='cpu', offline=args.offline)
     vectors = document_vectors(largest.documents, models, args.cache)
@@ -113,14 +125,14 @@ def main():
         runs.append(measure(sample, subset, models))
 
     config = {
-        'domain': DOMAIN,
+        'domain': args.domain,
         'seed': SEED,
         'query_count': QUERY_COUNT,
         'k': K,
-        'data_revision': DATA_REVISION,
-        'qrels_revision': QRELS_REVISION,
-        'content_revision': CONTENT_REVISION,
-        'relevance': 'published CQADupStack duplicate qrels',
+        'data_revision': revision,
+        'qrels_revision': qrels_revision,
+        'content_revision': content_revision,
+        'relevance': relevance,
         'bi_model': BI_MODEL,
         'bi_revision': BI_REVISION,
         'bi_max_length': BI_MAX_LENGTH,
@@ -146,9 +158,11 @@ def main():
         },
     }
     data = {'config': config, 'query_ids': list(largest.queries), 'runs': runs}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(args.output)
+    default_dir = ROOT / 'results' / 'wands' if wands else ROOT / 'results'
+    output = args.output or default_dir / 'study_scale.json'
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(output)
 
 
 if __name__ == '__main__':

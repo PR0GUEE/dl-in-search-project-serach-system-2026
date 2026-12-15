@@ -1,4 +1,4 @@
-"""Pinned CQADupStack corpora and their published duplicate-question labels."""
+"""Pinned search corpora and their published relevance labels."""
 
 import csv
 import hashlib
@@ -11,6 +11,8 @@ from urllib.request import urlopen
 
 import numpy as np
 import pyarrow.parquet as pq
+
+from wands import WANDS_CONTENT_REVISION, WANDS_DOCUMENT_COUNT, WANDS_REVISION, load_wands
 
 SEED = 20260605
 DATA_REVISION = 'e84b7220ce5a4e6c49aeb568983b0ec5a7584c2c'
@@ -41,6 +43,8 @@ class Document:
 
     @property
     def url(self):
+        if self.domain == 'wands':
+            return ''
         site = 'softwareengineering' if self.domain == 'programmers' else self.domain
         local_id = self.id.rsplit('/', 1)[-1]
         return f'https://{site}.stackexchange.com/questions/{local_id}'
@@ -90,8 +94,13 @@ def load_sample(
     offline: bool = False,
     *,
     domain: str = 'stats',
+    content: str = 'full',
 ):
-    """Select labeled queries, their positives, and a nested sample of other documents."""
+    """Load a labeled evaluation sample from the requested corpus."""
+    if domain == 'wands':
+        return load_wands(cache, size, query_count, seed, offline, content)
+    if content != 'full':
+        raise ValueError('Режим индексации только по названию доступен для WANDS.')
     if domain != 'all' and domain not in DOMAINS:
         raise ValueError(f'Неизвестный домен CQADupStack: {domain}.')
     domains = DOMAINS if domain == 'all' else (domain,)

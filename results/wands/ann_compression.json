@@ -1,0 +1,288 @@
+{
+  "config": {
+    "seed": 20260605,
+    "domain": "wands",
+    "vector_file": null,
+    "pq_centers": 256,
+    "pq_parts": [
+      16
+    ],
+    "nprobe": [
+      8,
+      16
+    ],
+    "exact_rerank_depth": 100
+  },
+  "runs": [
+    {
+      "size": 5000,
+      "dimension": 384,
+      "queries": 20,
+      "nlist": 71,
+      "train_size": 5000,
+      "rows": [
+        {
+          "method": "Exact",
+          "recall@10": 1.0,
+          "mean_full_vectors": 5000,
+          "mean_codes": 0,
+          "index_bytes": 7680000,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.905458495253697
+        },
+        {
+          "method": "IVF nprobe=8",
+          "recall@10": 0.88,
+          "mean_full_vectors": 647.2,
+          "mean_codes": 0,
+          "index_bytes": 7829056,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.1679994966252707
+        },
+        {
+          "method": "IVF nprobe=16",
+          "recall@10": 0.92,
+          "mean_full_vectors": 1262.55,
+          "mean_codes": 0,
+          "index_bytes": 7829056,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.3841669895336963
+        },
+        {
+          "method": "PQ-16",
+          "recall@10": 0.455,
+          "mean_full_vectors": 0,
+          "mean_codes": 5000,
+          "index_bytes": 473216,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.2274584985570982
+        },
+        {
+          "method": "PQ-16 + rerank",
+          "recall@10": 0.935,
+          "mean_full_vectors": 100,
+          "mean_codes": 5000,
+          "index_bytes": 473216,
+          "rerank_vector_store_bytes": 7680000,
+          "p50_ms": 0.272374993073754
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8",
+          "recall@10": 0.44,
+          "mean_full_vectors": 0,
+          "mean_codes": 647.2,
+          "index_bytes": 622272,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.1432919962098822
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8 + rerank",
+          "recall@10": 0.865,
+          "mean_full_vectors": 100,
+          "mean_codes": 647.2,
+          "index_bytes": 622272,
+          "rerank_vector_store_bytes": 7680000,
+          "p50_ms": 0.18710450240178034
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16",
+          "recall@10": 0.445,
+          "mean_full_vectors": 0,
+          "mean_codes": 1262.55,
+          "index_bytes": 622272,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.1645834927330725
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16 + rerank",
+          "recall@10": 0.895,
+          "mean_full_vectors": 100,
+          "mean_codes": 1262.55,
+          "index_bytes": 622272,
+          "rerank_vector_store_bytes": 7680000,
+          "p50_ms": 0.2134789974661544
+        }
+      ]
+    },
+    {
+      "size": 20000,
+      "dimension": 384,
+      "queries": 20,
+      "nlist": 141,
+      "train_size": 20000,
+      "rows": [
+        {
+          "method": "Exact",
+          "recall@10": 1.0,
+          "mean_full_vectors": 20000,
+          "mean_codes": 0,
+          "index_bytes": 30720000,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 3.612562497437466
+        },
+        {
+          "method": "IVF nprobe=8",
+          "recall@10": 0.8,
+          "mean_full_vectors": 1327.35,
+          "mean_codes": 0,
+          "index_bytes": 31096576,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.5053539935033768
+        },
+        {
+          "method": "IVF nprobe=16",
+          "recall@10": 0.86,
+          "mean_full_vectors": 2625,
+          "mean_codes": 0,
+          "index_bytes": 31096576,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 1.1654580011963844
+        },
+        {
+          "method": "PQ-16",
+          "recall@10": 0.325,
+          "mean_full_vectors": 0,
+          "mean_codes": 20000,
+          "index_bytes": 713216,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.6568129974766634
+        },
+        {
+          "method": "PQ-16 + rerank",
+          "recall@10": 0.785,
+          "mean_full_vectors": 100,
+          "mean_codes": 20000,
+          "index_bytes": 713216,
+          "rerank_vector_store_bytes": 30720000,
+          "p50_ms": 0.7141874957596883
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8",
+          "recall@10": 0.31,
+          "mean_full_vectors": 0,
+          "mean_codes": 1327.35,
+          "index_bytes": 1089792,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.185500000952743
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8 + rerank",
+          "recall@10": 0.74,
+          "mean_full_vectors": 100,
+          "mean_codes": 1327.35,
+          "index_bytes": 1089792,
+          "rerank_vector_store_bytes": 30720000,
+          "p50_ms": 0.23979150864761323
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16",
+          "recall@10": 0.315,
+          "mean_full_vectors": 0,
+          "mean_codes": 2625,
+          "index_bytes": 1089792,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.2325000023120083
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16 + rerank",
+          "recall@10": 0.77,
+          "mean_full_vectors": 100,
+          "mean_codes": 2625,
+          "index_bytes": 1089792,
+          "rerank_vector_store_bytes": 30720000,
+          "p50_ms": 0.2829375007422641
+        }
+      ]
+    },
+    {
+      "size": 42994,
+      "dimension": 384,
+      "queries": 20,
+      "nlist": 207,
+      "train_size": 20000,
+      "rows": [
+        {
+          "method": "Exact",
+          "recall@10": 1.0,
+          "mean_full_vectors": 42994,
+          "mean_codes": 0,
+          "index_bytes": 66038784,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 7.716000000073109
+        },
+        {
+          "method": "IVF nprobe=8",
+          "recall@10": 0.83,
+          "mean_full_vectors": 1893.65,
+          "mean_codes": 0,
+          "index_bytes": 66700688,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.6703335020574741
+        },
+        {
+          "method": "IVF nprobe=16",
+          "recall@10": 0.865,
+          "mean_full_vectors": 3641.45,
+          "mean_codes": 0,
+          "index_bytes": 66700688,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 1.2969375020475127
+        },
+        {
+          "method": "PQ-16",
+          "recall@10": 0.3,
+          "mean_full_vectors": 0,
+          "mean_codes": 42994,
+          "index_bytes": 1081120,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 1.242708502104506
+        },
+        {
+          "method": "PQ-16 + rerank",
+          "recall@10": 0.71,
+          "mean_full_vectors": 100,
+          "mean_codes": 42994,
+          "index_bytes": 1081120,
+          "rerank_vector_store_bytes": 66038784,
+          "p50_ms": 1.3046880048932508
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8",
+          "recall@10": 0.28,
+          "mean_full_vectors": 0,
+          "mean_codes": 1893.65,
+          "index_bytes": 1743024,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.20064599812030792
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=8 + rerank",
+          "recall@10": 0.665,
+          "mean_full_vectors": 100,
+          "mean_codes": 1893.65,
+          "index_bytes": 1743024,
+          "rerank_vector_store_bytes": 66038784,
+          "p50_ms": 0.24931249936344102
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16",
+          "recall@10": 0.29,
+          "mean_full_vectors": 0,
+          "mean_codes": 3641.45,
+          "index_bytes": 1743024,
+          "rerank_vector_store_bytes": 0,
+          "p50_ms": 0.26877150230575353
+        },
+        {
+          "method": "IVF-PQ-16 nprobe=16 + rerank",
+          "recall@10": 0.6900000000000001,
+          "mean_full_vectors": 100,
+          "mean_codes": 3641.45,
+          "index_bytes": 1743024,
+          "rerank_vector_store_bytes": 66038784,
+          "p50_ms": 0.314812503347639
+        }
+      ]
+    }
+  ]
+}

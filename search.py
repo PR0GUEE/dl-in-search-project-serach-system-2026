@@ -1,4 +1,4 @@
-"""Query Cross Validated with BM25, dense retrieval and a neural reranker."""
+"""Search with BM25, dense retrieval and a neural reranker."""
 
 import argparse
 import tempfile
@@ -74,7 +74,13 @@ class Models:
 
 def document_vectors(documents, models, cache=CACHE):
     ordered_ids = ordered_ids_digest(doc.id for doc in documents)
-    key = f'{DATA_REVISION[:8]}-{CONTENT_REVISION}-{BI_REVISION[:8]}-{BI_MAX_LENGTH}-{models.device}-{ordered_ids[:20]}'
+    revision, content = DATA_REVISION, CONTENT_REVISION
+    if documents[0].domain == 'wands':
+        from data import WANDS_CONTENT_REVISION, WANDS_REVISION
+
+        revision = WANDS_REVISION
+        content = 'title-v1' if documents[0].title_only else WANDS_CONTENT_REVISION
+    key = f'{revision[:8]}-{content}-{BI_REVISION[:8]}-{BI_MAX_LENGTH}-{models.device}-{ordered_ids[:20]}'
     path = cache / f'embeddings-{key}.npy'
     if path.exists():
         return np.load(path, mmap_mode='r', allow_pickle=False)
@@ -173,8 +179,11 @@ class Search:
 def show_results(engine, query, top, mode):
     for rank, position in enumerate(engine.search(query, top, mode), start=1):
         doc = engine.documents[position]
-        excerpt = ' '.join(doc.text.split())[:220].strip()
-        print(f'{rank:>2}. {doc.title}\n    {doc.url}')
+        text = doc.text
+        if doc.domain == 'wands' and text.startswith('Category: '):
+            text = text.partition('\n')[2] or text
+        excerpt = ' '.join(text.split())[:220].strip()
+        print(f'{rank:>2}. {doc.title}\n    {doc.url or doc.id}')
         if excerpt:
             print(f'    {excerpt}')
 
@@ -182,10 +191,10 @@ def show_results(engine, query, top, mode):
 def main():
     from data import DOMAINS
 
-    parser = argparse.ArgumentParser(description='Поиск похожих вопросов Cross Validated')
+    parser = argparse.ArgumentParser(description='Поиск по Cross Validated или каталогу Wayfair')
     parser.add_argument('query', nargs='?', help='Свободный запрос на английском. Без запроса работает интерактивный режим.')
     parser.add_argument('--size', type=parse_size, default=10_000)
-    parser.add_argument('--domain', choices=(*DOMAINS, 'all'), default='stats')
+    parser.add_argument('--domain', choices=(*DOMAINS, 'all', 'wands'), default='stats')
     parser.add_argument('--top', type=int, default=10)
     parser.add_argument('--queries', type=int, default=20, help='Размер benchmark-выборки, задающей состав корпуса')
     parser.add_argument('--mode', choices=['bm25', 'dense', 'hybrid', 'final'], default='final')
