@@ -1,4 +1,4 @@
-"""Build the indexes and reproduce v0.1 results in one command."""
+"""Build the search indexes and reproduce the evaluation."""
 
 import argparse
 import json
@@ -102,7 +102,7 @@ def write_errors(path, sample, rankings, candidates, evaluation, *, wands=False)
              'Часть найденных товаров может отсутствовать в исходной разметке.' if wands else
              'Проверяем попадание известных дубликатов из CQADupStack. '
              'Другие полезные результаты в бенчмарке могут быть без оценки.')
-    lines = ['# Ошибки v0.1', '', scope, '']
+    lines = ['# Ошибки поиска', '', scope, '']
     missed_queries = 0
     for qid in worst:
         missing = [docid for docid, grade in sorted(sample.qrels[qid].items())
@@ -148,7 +148,7 @@ def write_summary(path, metrics, pool_size):
     paired = assessment['paired']
     wands = metrics.get('domain') == 'wands'
     lines = [
-        '# Поиск товаров Wayfair' if wands else '# Поиск Cross Validated · v0.1', '',
+        '# Поиск товаров Wayfair' if wands else '# Поиск Cross Validated', '',
         f'Сравнение выполнено на {count} запросах и корпусе из {size:,} документов.'.replace(',', ' '),
     ]
     if wands:
@@ -199,7 +199,7 @@ def write_summary(path, metrics, pool_size):
     lines += [
         '', 'p50 измерен для поиска по уже закодированным векторам. В IVF отдельно учтены центроиды и числовые '
         'списки позиций. В память здесь не включены BM25, тексты, модели, служебные объекты Python и временные массивы.',
-        '', f'Число уникальных пар для разметки 0–2 в [judge_pool.csv](judge_pool.csv) — {pool_size}. '
+        '', f'В пуле {pool_size} пар «запрос — документ». '
         'Типичные промахи разобраны в [error_cases.md](error_cases.md).', '',
     ]
     path.write_text('\n'.join(lines), encoding='utf-8')
