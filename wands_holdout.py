@@ -26,8 +26,11 @@ def score_group(rankings, qrels):
     results = evaluate(rankings, qrels, SEED, K)
     coverage = {}
     for method, by_query in rankings.items():
-        judged = sum(doc_id in qrels[qid] for qid in qrels for doc_id in by_query[qid][:K])
-        retrieved = sum(len(by_query[qid][:K]) for qid in qrels)
+        judged = retrieved = 0
+        for qid, labels in qrels.items():
+            top_docs = by_query[qid][:K]
+            judged += sum(doc_id in labels for doc_id in top_docs)
+            retrieved += len(top_docs)
         coverage[method] = {'judged': judged, 'retrieved': retrieved, 'fraction': judged / retrieved}
     differences = np.array([
         results['per_query']['final'][qid][METRIC] - results['per_query']['bm25'][qid][METRIC]

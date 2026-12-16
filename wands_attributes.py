@@ -46,13 +46,15 @@ def attribute_pairs(row):
 def promote(document, pairs):
     selected, remaining = [], []
     for key, value in pairs:
-        numeric = NUMERIC_KEY.search(key) and not NON_PRODUCT_KEY.search(key) and NUMERIC_VALUE.search(value)
-        (selected if numeric else remaining).append((key, value))
+        if NUMERIC_KEY.search(key) and not NON_PRODUCT_KEY.search(key) and NUMERIC_VALUE.search(value):
+            selected.append((key, value))
+        else:
+            remaining.append((key, value))
     if not selected:
         return document.content, []
 
-    formatted = [f'{key}: {value}' for key, value in pairs]
-    suffix = ATTRIBUTE_PREFIX + '; '.join(formatted)
+    formatted = {(key, value): f'{key}: {value}' for key, value in pairs}
+    suffix = ATTRIBUTE_PREFIX + '; '.join(formatted[pair] for pair in pairs)
     body = document.text.removesuffix(suffix)
     if body == document.text:
         raise ValueError(f'Attributes do not match the WANDS text for {document.id}')
@@ -63,26 +65,28 @@ def promote(document, pairs):
         category = category_line + separator
 
     prefix = f'{document.title}\n{category}'
-    # The single original Attributes marker stays with the trailing pairs, or moves with
-    # the selected block when no trailing pairs remain.
-    promoted_start = len(prefix) + (0 if remaining else len(ATTRIBUTE_PREFIX))
-    selected_text = '; '.join(f'{key}: {value}' for key, value in selected)
-    promoted = prefix + ('' if remaining else ATTRIBUTE_PREFIX) + selected_text
+    # Keep one Attributes marker, on the trailing block if there is one.
+    if not remaining:
+        prefix += ATTRIBUTE_PREFIX
+    promoted_start = len(prefix)
+    promoted = prefix + '; '.join(formatted[pair] for pair in selected)
     if description:
         promoted += '\n' + description.removesuffix('\n')
     if remaining:
-        promoted += '\n' + ATTRIBUTE_PREFIX + '; '.join(f'{key}: {value}' for key, value in remaining)
+        promoted += '\n' + ATTRIBUTE_PREFIX + '; '.join(formatted[pair] for pair in remaining)
 
     original_start = len(document.content) - len(suffix) + len(ATTRIBUTE_PREFIX)
     spans = {}
-    for pair, rendered in zip(pairs, formatted, strict=True):
-        spans[pair] = (original_start, original_start + len(rendered))
-        original_start += len(rendered) + 2
+    for pair in pairs:
+        original_end = original_start + len(formatted[pair])
+        spans[pair] = (original_start, original_end)
+        original_start = original_end + 2
     moved = []
-    for key, value in selected:
-        end = promoted_start + len(f'{key}: {value}')
-        moved.append((f'{key}: {value}', spans[key, value], (promoted_start, end)))
-        promoted_start = end + 2
+    for pair in selected:
+        label = formatted[pair]
+        promoted_end = promoted_start + len(label)
+        moved.append((label, spans[pair], (promoted_start, promoted_end)))
+        promoted_start = promoted_end + 2
     return promoted, moved
 
 
@@ -124,7 +128,11 @@ def token_evidence(tokenizer, documents, positions, changes):
 def numeric_queries(split_path, sample):
     split = json.loads(split_path.read_text(encoding='utf-8'))
     ids = split['numeric_query_ids']
-    if not ids or len(ids) != len(set(ids)) or not set(ids) <= set(split['test_query_ids']) & sample.queries.keys():
+    if (
+        not ids
+        or len(ids) != len(set(ids))
+        or not set(ids) <= set(split['test_query_ids']) & sample.queries.keys()
+    ):
         raise ValueError('Numeric query IDs must be a nonempty unique subset of the WANDS held-out queries.')
     return {qid: sample.queries[qid] for qid in ids}
 
@@ -150,7 +158,7 @@ def run(sample, queries, cache, offline):
     changed_positions = sorted(changes)
     new_vectors = {}
     if changed_positions:
-        embeddings = models.encode([changes[i][0] for i in changed_positions], progress=True)
+        embeddings = models.encode([changes[i][0] for i in changed_positions])
         new_vectors = dict(zip(changed_positions, embeddings, strict=True))
     evidence = token_evidence(models.bi_encoder.tokenizer, documents, changed_positions, changes)
 
@@ -176,10 +184,20 @@ def run(sample, queries, cache, offline):
     )
     per_query = {}
     for qid, query in queries.items():
-        rank_by_mode = {
-            mode: {did: rank for rank, did in enumerate(ranking[qid], 1)}
-            for mode, ranking in rankings.items()
-        }
+        original_ranks = {did: rank for rank, did in enumerate(rankings['original'][qid], 1)}
+        promoted_ranks = {did: rank for rank, did in enumerate(rankings['promoted'][qid], 1)}
+        candidates = []
+        for rank, i in enumerate(positions[qid], 1):
+            document = documents[i]
+            candidates.append({
+                'document_id': document.id,
+                'title': document.title,
+                'grade': qrels[qid].get(document.id),
+                'bm25_rank': rank,
+                'original_rank': original_ranks[document.id],
+                'promoted_rank': promoted_ranks[document.id],
+                'representation_changed': i in changes,
+            })
         original = scores['per_query']['original'][qid][METRIC]
         promoted = scores['per_query']['promoted'][qid][METRIC]
         per_query[qid] = {
@@ -191,17 +209,7 @@ def run(sample, queries, cache, offline):
             'original_ndcg@10': original,
             'promoted_ndcg@10': promoted,
             'delta_ndcg@10': promoted - original,
-            'candidates': [
-                {
-                    'document_id': documents[i].id,
-                    'title': documents[i].title,
-                    'grade': qrels[qid].get(documents[i].id),
-                    'bm25_rank': rank,
-                    **{f'{mode}_rank': ranks[documents[i].id] for mode, ranks in rank_by_mode.items()},
-                    'representation_changed': i in changes,
-                }
-                for rank, i in enumerate(positions[qid], 1)
-            ],
+            'candidates': candidates,
         }
 
     transitions = Counter(
